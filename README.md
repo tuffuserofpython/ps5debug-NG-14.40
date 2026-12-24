@@ -9,6 +9,12 @@ ps5debug-NG is inspired by Ctn's `ps5debug 1.0b5` and is wire-compatible with
 it - existing clients should work without modification. It is licensed under
 GPL-3.
 
+> **Fork — firmware 14.40 / 14.42 support.** This is an unofficial fork of
+> [Pharaoh2k/ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG) that adds PS5
+> firmware 14.00-14.42 (upstream stops at 13.60). See **[FORK-14.40.md](FORK-14.40.md)**
+> for exactly what changed and how it was tested. Not affiliated with the original
+> authors. Published under GPL-3.0 with full source, as the license requires.
+
 ## Official Discord Server: [Team Reaper](https://discord.gg/7bjtgZf4PY)
 
 ## Official PlayStation 4 version [ps4debug-NG](https://github.com/Pharaoh2k/ps4debug-NG)

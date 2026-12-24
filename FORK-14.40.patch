@@ -1,0 +1,56 @@
+diff --git a/debugger/source/kern_dbreg.c b/debugger/source/kern_dbreg.c
+index 55e3d72..695a85e 100644
+--- a/debugger/source/kern_dbreg.c
++++ b/debugger/source/kern_dbreg.c
+@@ -26,6 +26,7 @@ bool fw_uses_kernel_dbreg_path(void) {
+     case 0x11000000u: case 0x11200000u: case 0x11400000u: case 0x11600000u:                    /* 11.00 11.20 11.40 11.60 */
+     case 0x12000000u: case 0x12020000u: case 0x12200000u: case 0x12400000u: case 0x12600000u: case 0x12700000u: /* 12.00 12.02 12.20 12.40 12.60 12.70 */
+     case 0x13000000u: case 0x13200000u: case 0x13400000u: case 0x13420000u: case 0x13600000u:  /* 13.00 13.20 13.40 13.42 13.60 */
++    case 0x14000000u: case 0x14100000u: case 0x14200000u: case 0x14220000u: case 0x14230000u: case 0x14400000u: case 0x14420000u: /* 14.00 14.10 14.20 14.22 14.23 14.40 14.42 */
+         return true;
+     default:
+         return false;
+diff --git a/installer/source/main.c b/installer/source/main.c
+index 270100e..905ced3 100644
+--- a/installer/source/main.c
++++ b/installer/source/main.c
+@@ -146,6 +146,12 @@ static int install_kernel_patch(void)
+         patch_addr = kbase + 0xD9C088ULL;
+         fw_label = "FW 13.60";
+         break;
++    case 0x14000000u: case 0x14100000u: case 0x14200000u:
++    case 0x14220000u: case 0x14230000u:
++    case 0x14400000u: case 0x14420000u:                                     /* 14.00 14.10 14.20 14.22 14.23 14.40 14.42 */
++        patch_addr = kbase + 0xDA4088ULL;
++        fw_label = "FW 14.x";
++        break;
+     default:
+         klog_printf("port_outer: kpatch SKIP - unsupported FW magic 0x%x\n", fw);
+         return -1;
+diff --git a/ps5-payload-sdk/crt/kernel.c b/ps5-payload-sdk/crt/kernel.c
+index 42d537c..f93816f 100644
+--- a/ps5-payload-sdk/crt/kernel.c
++++ b/ps5-payload-sdk/crt/kernel.c
+@@ -431,6 +431,22 @@ __kernel_init(payload_args_t* args) {
+     KERNEL_ADDRESS_PRISON0          = kernel_get_ucred_prison(0);
+     break;
+ 
++  case 0x14000000:
++  case 0x14100000:
++  case 0x14200000:
++  case 0x14220000:
++  case 0x14230000:
++  case 0x14400000:
++  case 0x14420000:
++    KERNEL_ADDRESS_TEXT_BASE        = KERNEL_ADDRESS_DATA_BASE - 0x0CE0000;
++    KERNEL_ADDRESS_ALLPROC          = KERNEL_ADDRESS_DATA_BASE + 0x28D9EA0;
++    KERNEL_ADDRESS_SECURITY_FLAGS   = KERNEL_ADDRESS_DATA_BASE + 0x0DA4064;
++    KERNEL_ADDRESS_ROOTVNODE        = KERNEL_ADDRESS_DATA_BASE + 0x315B510;
++    KERNEL_ADDRESS_BUS_DATA_DEVICES = KERNEL_ADDRESS_DATA_BASE + 0x20A8878;
++    KERNEL_OFFSET_VMSPACE_P_ROOT    = 0x1d0;
++    KERNEL_ADDRESS_PRISON0          = kernel_get_ucred_prison(0);
++    break;
++
+   default:
+     return -ENOSYS;
+   }
