@@ -41,6 +41,9 @@ aborts cleanly.
 | 11.xx  | 11.00, 11.20, 11.40, 11.60                      | Fully Verified                            |
 | 12.xx  | 12.00, 12.02, 12.20, 12.40, 12.60, 12.70        | Fully Verified                            |
 | 13.xx  | 13.00, 13.20, 13.40, 13.42, 13.60               | Fully Verified                            |
+| 14.xx  | 14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42 | 14.40 verified live; others from SDK*     |
+
+*14.xx offsets added by the 14.40 fork from the upstream [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk). **14.40** is verified on real hardware (payload loads, reports 14.40, `proc_list` returns a coherent process list). 14.00-14.23 and 14.42 are carried from the SDK and were not tested here. See [FORK-14.40.md](FORK-14.40.md).
 
 The point releases above are the exact FW magic values recognised by the switch
 in [installer/source/main.c](installer/source/main.c); that file is the source
